@@ -1,5 +1,5 @@
 import { Link, NavLink } from "react-router-dom"
-import { Code2, Gamepad2, Home, Moon, Sun } from "lucide-react"
+import { Gamepad2, Home, Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "@/components/ThemeProvider"
@@ -8,7 +8,6 @@ import { siteConfig } from "@/config"
 const navItems = [
   { to: "/", label: "ホーム", icon: Home },
   { to: "/ff14", label: "FF14", icon: Gamepad2 },
-  { to: "/developer", label: "Developer", icon: Code2 },
 ]
 
 export function Navbar() {

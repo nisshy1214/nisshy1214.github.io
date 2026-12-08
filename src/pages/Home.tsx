@@ -1,32 +1,9 @@
-import { Link } from "react-router-dom"
-import { ArrowRight, Code2, Gamepad2 } from "lucide-react"
 import { GithubIcon } from "@/components/GithubIcon"
 import { homeContent, siteConfig } from "@/config"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-
-const highlights = [
-  {
-    icon: Gamepad2,
-    title: "FF14 プレイヤーとして",
-    description: "ゲーム内のキャラクターや好きなコンテンツを紹介しています。",
-    to: "/ff14",
-  },
-  {
-    icon: Code2,
-    title: "開発者として",
-    description: "スキルや経歴、これまでに作ったものを紹介しています。",
-    to: "/developer",
-  },
-]
 
 export default function Home() {
   return (
@@ -60,7 +37,7 @@ export default function Home() {
       </section>
 
       {/* プロフィール概要 */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-4 pb-12 sm:grid-cols-3">
         {homeContent.facts.map((fact) => (
           <Card key={fact.label}>
             <CardContent className="pt-6">
@@ -68,27 +45,6 @@ export default function Home() {
               <p className="mt-1 font-medium">{fact.value}</p>
             </CardContent>
           </Card>
-        ))}
-      </section>
-
-      {/* 各ページへの導線 */}
-      <section className="grid gap-4 py-12 sm:grid-cols-2">
-        {highlights.map(({ icon: Icon, title, description, to }) => (
-          <Link key={to} to={to} className="group">
-            <Card className="h-full transition-colors hover:border-primary/40 hover:bg-accent/50">
-              <CardHeader>
-                <Icon className="size-8 text-primary" />
-                <CardTitle className="mt-2">{title}</CardTitle>
-                <CardDescription>{description}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                  詳しく見る
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                </span>
-              </CardContent>
-            </Card>
-          </Link>
         ))}
       </section>
     </div>

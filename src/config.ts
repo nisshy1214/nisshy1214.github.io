@@ -1,7 +1,7 @@
 // =============================================================================
 // サイトの表示内容はこのファイルだけ編集すれば変更できます。
 // 配列を空にしてもビルドが通るよう、各データに型を付けています。
-// 空にしたセクション（経歴・プロジェクトなど）はページ上で非表示になります。
+// 空にしたセクションはページ上で非表示になります。
 // =============================================================================
 
 // --- 型定義（通常は編集不要） -------------------------------------------------
@@ -29,19 +29,12 @@ interface FF14Content {
     server: string
     race: string
     grandCompany: string
+    lodestoneUrl: string
   }
   // role は Tank / Healer / DPS のいずれかを指定すると色分けされます。
   jobs: { name: string; role: string }[]
   progress: { label: string; value: string }[]
   favorites: string[]
-}
-
-interface DeveloperContent {
-  intro: string
-  bio: string
-  skills: { category: string; items: string[] }[]
-  experiences: { period: string; title: string; description: string }[]
-  projects: { name: string; description: string; url: string }[]
 }
 
 // --- サイト共通 --------------------------------------------------------------
@@ -74,21 +67,11 @@ export const ff14Content: FF14Content = {
     dataCenter: "Gaia",
     server: "Fenrir",
     race: "ヒューラン(ミッドランダー)",
-    grandCompany: "国家団",
+    grandCompany: "黒渦団",
+    lodestoneUrl:
+      "https://jp.finalfantasyxiv.com/lodestone/character/30282992/",
   },
   jobs: [{ name: "学者", role: "Healer" }],
   progress: [{ label: "メインクエスト", value: "Patch7.5 前半クリア済み" }],
   favorites: ["零式攻略", "マウント周回", "クリスタルコンフリクト"],
-}
-
-// --- 開発者 ( /developer ) --------------------------------------------------
-export const developerContent: DeveloperContent = {
-  intro: "ソフトウェア開発者としてのプロフィールです。",
-  bio: "ソフトウェアエンジニア",
-  skills: [
-    { category: "フロントエンド", items: ["React", "TypeScript", "HTML / CSS"] },
-    { category: "バックエンド", items: ["Ruby", "Golang"] },
-  ],
-  experiences: [],
-  projects: [],
 }

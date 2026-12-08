@@ -1,4 +1,10 @@
-import { Gamepad2, MapPin, ScrollText, Sparkles } from "lucide-react"
+import {
+  ExternalLink,
+  Gamepad2,
+  MapPin,
+  ScrollText,
+  Sparkles,
+} from "lucide-react"
 import { ff14Content } from "@/config"
 import {
   Card,
@@ -7,6 +13,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 const roleStyles: Record<string, string> = {
   Tank: "border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-400",
@@ -59,6 +67,20 @@ export default function FF14() {
                 </div>
               ))}
             </dl>
+            {character.lodestoneUrl && (
+              <a
+                href={character.lodestoneUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "mt-4"
+                )}
+              >
+                <ExternalLink />
+                Lodestone で見る
+              </a>
+            )}
           </CardContent>
         </Card>
 
